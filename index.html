@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Shoes - Product Approval</title>
+  <style>
+    :root {
+      --navy: #17263d;
+      --orange: #ff8a43;
+      --cream: #fffaf4;
+      --line: #eadfd3;
+      --green: #4f9a78;
+      --ink: #263448;
+      --muted: #7c8696;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(255, 179, 122, 0.18), transparent 22rem),
+        linear-gradient(135deg, #f8f4ed 0%, #fff 55%, #edf4f2 100%);
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 28px auto;
+      overflow: hidden;
+      border: 1px solid rgba(23, 38, 61, 0.08);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 55px rgba(54, 70, 89, 0.12);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      padding: 0 36px;
+      color: white;
+      background: var(--navy);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--navy);
+      background: #ffb34f;
+      font-size: 22px;
+    }
+
+    .approval-status {
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      padding: 32px 36px 36px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 28px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-card,
+    .form-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(91, 79, 61, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      height: 44px;
+      padding: 0 14px;
+      color: var(--muted);
+      background: var(--cream);
+      font-size: 12px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    th:first-child { border-radius: 14px 0 0 0; }
+    th:last-child { border-radius: 0 14px 0 0; }
+
+    td {
+      height: 58px;
+      padding: 0 14px;
+      border-top: 1px solid #f1ebe4;
+      font-size: 14px;
+    }
+
+    .product {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .shoe-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 9px;
+      background: #fff1e5;
+      font-size: 18px;
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--dot);
+    }
+
+    .form-card {
+      padding: 22px;
+      align-self: start;
+    }
+
+    .form-card h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 7px;
+      color: #59677a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #ddd8d0;
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #f29b62;
+      box-shadow: 0 0 0 3px rgba(242, 155, 98, 0.12);
+    }
+
+    textarea {
+      height: 78px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 43px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: var(--orange);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(255, 138, 67, 0.22);
+    }
+
+    button:hover { background: #ee7b36; }
+
+    .email-button {
+      margin-top: 12px;
+      background: var(--navy);
+      box-shadow: 0 8px 18px rgba(23, 38, 61, 0.16);
+    }
+
+    .email-button:hover { background: #223650; }
+
+    .whatsapp-button {
+      margin-top: 12px;
+      background: #25d366;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.18);
+    }
+
+    .whatsapp-button:hover { background: #20bd5a; }
+
+    .request-id {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      main { grid-template-columns: 1fr; }
+      .shell { width: min(100% - 20px, 1180px); }
+      header { padding: 0 20px; }
+      main { padding: 24px 20px; }
+    }
+
+    @media (max-width: 620px) {
+      .approval-status { display: none; }
+      .table-card { overflow-x: auto; }
+      table { min-width: 610px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <span>Apple Shoes</span>
+      </div>
+      <div class="approval-status">PRODUCT APPROVAL PORTAL</div>
+    </header>
+
+    <main>
+      <section>
+        <div class="title-row">
+          <div>
+            <h1>Product Approval</h1>
+            <p class="subtitle">Review products before submitting for approval.</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Discount</th>
+                <th>Color</th>
+                <th>Total Price</th>
+              </tr>
+            </thead>
+            <tbody id="productRows">
+              <tr>
+                <td><div class="product"><span class="shoe-icon">👟</span>Air Runner</div></td>
+                <td>$120.00</td>
+                <td>10%</td>
+                <td><span class="color-dot" style="--dot:#1f3a5f"></span>Blue</td>
+                <td><strong>$108.00</strong></td>
+              </tr>
+              <tr>
+                <td><div class="product"><span class="shoe-icon">👟</span>Urban Court</div></td>
+                <td>$95.00</td>
+                <td>5%</td>
+                <td><span class="color-dot" style="--dot:#ece8df"></span>White</td>
+                <td><strong>$90.25</strong></td>
+              </tr>
+              <tr>
+                <td><div class="product"><span class="shoe-icon">👟</span>Street Flex</div></td>
+                <td>$110.00</td>
+                <td>15%</td>
+                <td><span class="color-dot" style="--dot:#1d1d1d"></span>Black</td>
+                <td><strong>$93.50</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="form-card">
+        <h2>Add New Product</h2>
+        <form id="productForm">
+          <label for="name">Product name</label>
+          <input id="name" placeholder="e.g. Sport Lo" required />
+
+          <div class="form-row">
+            <div>
+              <label for="price">Price ($)</label>
+              <input id="price" type="number" min="0" step="0.01" placeholder="120.00" required />
+            </div>
+            <div>
+              <label for="discount">Discount (%)</label>
+              <input id="discount" type="number" min="0" max="100" step="1" placeholder="10" required />
+            </div>
+          </div>
+
+          <label for="color">Color</label>
+          <input id="color" placeholder="Red" required />
+
+          <label for="reason">Approval reason</label>
+          <textarea id="reason" placeholder="Why should this product be approved?"></textarea>
+
+          <button type="submit">Add Product</button>
+          <button type="button" class="email-button" id="emailButton">Send Approval Request</button>
+          <button type="button" class="whatsapp-button" id="whatsappButton">Send WhatsApp Notification</button>
+          <div class="request-id">
+            <span>Recipient</span>
+            <strong>madalanaidu2@gmail.com</strong>
+          </div>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById("productForm");
+    const rows = document.getElementById("productRows");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const price = Number(document.getElementById("price").value);
+      const discount = Number(document.getElementById("discount").value);
+      const color = document.getElementById("color").value.trim();
+      if (!name || !price || !color) return;
+
+      const total = price * (1 - discount / 100);
+      const row = document.createElement("tr");
+      row.innerHTML =
+        '<td><div class="product"><span class="shoe-icon">👟</span>' + name +
+        '</div></td><td>$' + price.toFixed(2) +
+        '</td><td>' + discount + '%' +
+        '</td><td><span class="color-dot" style="--dot:#ff8a43"></span>' + color +
+        '</td><td><strong>$' + total.toFixed(2) + "</strong></td>";
+      rows.appendChild(row);
+      form.reset();
+    });
+
+    document.getElementById("emailButton").addEventListener("click", () => {
+      const requestId = "AS-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const reason = document.getElementById("reason").value.trim() || "Product approval requested.";
+      const subject = encodeURIComponent("Apple Shoes Approval Request " + requestId);
+      const body = encodeURIComponent("Request ID: " + requestId + "\nReason: " + reason);
+      window.location.href =
+        "mailto:madalanaidu2@gmail.com?subject=" + subject + "&body=" + body;
+    });
+
+    document.getElementById("whatsappButton").addEventListener("click", () => {
+      const requestId = "AS-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const reason = document.getElementById("reason").value.trim() || "Product approval requested.";
+      const message = encodeURIComponent(
+        "Apple Shoes - Product Approval Request\n" +
+        "Request ID: " + requestId + "\n" +
+        "Reason: " + reason
+      );
+      window.location.href = "https://wa.me/919618743528?text=" + message;
+    });
+  </script>
+</body>
+</html>
