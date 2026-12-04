@@ -241,6 +241,42 @@
 
     .whatsapp-button:hover { background: #20bd5a; }
 
+    .ai-assistant {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ai-assistant h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid #ddd8d0;
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+    }
+
+    .ai-assistant textarea { height: 100px; }
+
+    .ai-reply {
+      min-height: 48px;
+      margin: 12px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--cream);
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     .request-id {
       display: flex;
       justify-content: space-between;
@@ -351,6 +387,20 @@
             <strong>madalanaidu2@gmail.com</strong>
           </div>
         </form>
+
+        <section class="ai-assistant" aria-labelledby="aiHeading">
+          <h3 id="aiHeading">AI Assistant</h3>
+          <label for="aiProvider">AI provider</label>
+          <select id="aiProvider">
+            <option value="openai">ChatGPT (OpenAI)</option>
+            <option value="gemini">Gemini</option>
+          </select>
+
+          <label for="aiMessage">Ask a question</label>
+          <textarea id="aiMessage" placeholder="Ask for product or approval help..."></textarea>
+          <button type="button" id="askAiButton">Ask AI</button>
+          <p id="aiReply" class="ai-reply" aria-live="polite">AI responses will appear here.</p>
+        </section>
       </aside>
     </main>
   </div>
@@ -397,6 +447,40 @@
         "Reason: " + reason
       );
       window.location.href = "https://wa.me/919618743528?text=" + message;
+    });
+
+    document.getElementById("askAiButton").addEventListener("click", async (event) => {
+      const message = document.getElementById("aiMessage").value.trim();
+      const provider = document.getElementById("aiProvider").value;
+      const button = event.currentTarget;
+      const reply = document.getElementById("aiReply");
+
+      if (!message) {
+        reply.textContent = "Enter a question to ask the AI assistant.";
+        return;
+      }
+
+      button.disabled = true;
+      reply.textContent = "Thinking...";
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, provider })
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "AI request failed.");
+        }
+
+        reply.textContent = data.reply || "The AI returned an empty response.";
+      } catch (error) {
+        reply.textContent = error.message || "Unable to reach the AI service.";
+      } finally {
+        button.disabled = false;
+      }
     });
   </script>
 </body>
